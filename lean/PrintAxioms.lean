@@ -1,0 +1,61 @@
+-- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+module
+
+import BSDRankTotallyReal
+
+#check @BSDRankTotallyReal.cyclic_perm_chars_basis
+#print axioms BSDRankTotallyReal.cyclic_perm_chars_basis
+#check @BSDRankTotallyReal.rational_char_mem_cyclicClassFunc
+#print axioms BSDRankTotallyReal.rational_char_mem_cyclicClassFunc
+#check @BSDRankTotallyReal.rational_char_int_linear_comb_perm
+#print axioms BSDRankTotallyReal.rational_char_int_linear_comb_perm
+#check @BSDRankTotallyReal.base_bsd_rank_eq
+#print axioms BSDRankTotallyReal.base_bsd_rank_eq
+#check @BSDRankTotallyReal.sign_orbit_perm_iso
+#print axioms BSDRankTotallyReal.sign_orbit_perm_iso
+#check @BSDRankTotallyReal.sign_orbit_char_eq
+#print axioms BSDRankTotallyReal.sign_orbit_char_eq
+#check @BSDRankTotallyReal.main_orbit_sum_and_untwisted_rank
+#print axioms BSDRankTotallyReal.main_orbit_sum_and_untwisted_rank
+#check @BSDRankTotallyReal.main_twisted_bsd_dg_multiplicity
+#print axioms BSDRankTotallyReal.main_twisted_bsd_dg_multiplicity
+#check @BSDRankTotallyReal.main_twisted_of_tau_rational_real_part
+#print axioms BSDRankTotallyReal.main_twisted_of_tau_rational_real_part
+#check @BSDRankTotallyReal.main_nonnormal_subextension_untwisted
+#print axioms BSDRankTotallyReal.main_nonnormal_subextension_untwisted
+#check @BSDRankTotallyReal.d8_quartic_mixed_orbit_decomp
+#print axioms BSDRankTotallyReal.d8_quartic_mixed_orbit_decomp
+#check @BSDRankTotallyReal.d8_quartic_tot_imag_orbit_decomp
+#print axioms BSDRankTotallyReal.d8_quartic_tot_imag_orbit_decomp
+#check @BSDRankTotallyReal.quartic_mixed_bsd_rank_formula
+#print axioms BSDRankTotallyReal.quartic_mixed_bsd_rank_formula
+#check @BSDRankTotallyReal.quartic_tot_imag_bsd_rank_formula
+#print axioms BSDRankTotallyReal.quartic_tot_imag_bsd_rank_formula
+#check @BSDRankTotallyReal.cor_quadratic_twists_over_cm_field
+#print axioms BSDRankTotallyReal.cor_quadratic_twists_over_cm_field
+#check @BSDRankTotallyReal.cor_real_j_and_quadratic_twists
+#print axioms BSDRankTotallyReal.cor_real_j_and_quadratic_twists
+#check @BSDRankTotallyReal.cor_cm_curves_over_cm_field
+#print axioms BSDRankTotallyReal.cor_cm_curves_over_cm_field
+#check @BSDRankTotallyReal.cor_abelian_variety_twisted_bsd
+#print axioms BSDRankTotallyReal.cor_abelian_variety_twisted_bsd
+#check @BSDRankTotallyReal.cor_abelian_variety_intermediate_rank
+#print axioms BSDRankTotallyReal.cor_abelian_variety_intermediate_rank
+#check @BSDRankTotallyReal.twoTorsionSubgroup_normal_elem_abelian
+#print axioms BSDRankTotallyReal.twoTorsionSubgroup_normal_elem_abelian
+#check @BSDRankTotallyReal.commuting_conjugations_elem_abelian_normal
+#print axioms BSDRankTotallyReal.commuting_conjugations_elem_abelian_normal
+#check @BSDRankTotallyReal.weierstrass_j_invariant_model_spec
+#print axioms BSDRankTotallyReal.weierstrass_j_invariant_model_spec
+#check @BSDRankTotallyReal.isogeny_evaluation_equiv
+#print axioms BSDRankTotallyReal.isogeny_evaluation_equiv
+#check @BSDRankTotallyReal.rat_dual_tensor_rat_real_part
+#print axioms BSDRankTotallyReal.rat_dual_tensor_rat_real_part
+#check @BSDRankTotallyReal.tensor_hom_multiplicity_sum
+#print axioms BSDRankTotallyReal.tensor_hom_multiplicity_sum
+#check @BSDRankTotallyReal.equiv_of_character_eq
+#print axioms BSDRankTotallyReal.equiv_of_character_eq
+#check @BSDRankTotallyReal.non_split_q8_sign_orbits
+#print axioms BSDRankTotallyReal.non_split_q8_sign_orbits
+#check @BSDRankTotallyReal.systems_nonvacuous
+#print axioms BSDRankTotallyReal.systems_nonvacuous

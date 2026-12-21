@@ -1,0 +1,41 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "BSDRankTotallyReal",
+  "definition_names": [],
+  "theorem_names": [
+    "BSDRankTotallyReal.cyclic_perm_chars_basis",
+    "BSDRankTotallyReal.rational_char_mem_cyclicClassFunc",
+    "BSDRankTotallyReal.rational_char_int_linear_comb_perm",
+    "BSDRankTotallyReal.base_bsd_rank_eq",
+    "BSDRankTotallyReal.sign_orbit_perm_iso",
+    "BSDRankTotallyReal.sign_orbit_char_eq",
+    "BSDRankTotallyReal.main_orbit_sum_and_untwisted_rank",
+    "BSDRankTotallyReal.main_twisted_bsd_dg_multiplicity",
+    "BSDRankTotallyReal.main_twisted_of_tau_rational_real_part",
+    "BSDRankTotallyReal.main_nonnormal_subextension_untwisted",
+    "BSDRankTotallyReal.d8_quartic_mixed_orbit_decomp",
+    "BSDRankTotallyReal.d8_quartic_tot_imag_orbit_decomp",
+    "BSDRankTotallyReal.quartic_mixed_bsd_rank_formula",
+    "BSDRankTotallyReal.quartic_tot_imag_bsd_rank_formula",
+    "BSDRankTotallyReal.cor_quadratic_twists_over_cm_field",
+    "BSDRankTotallyReal.cor_real_j_and_quadratic_twists",
+    "BSDRankTotallyReal.cor_cm_curves_over_cm_field",
+    "BSDRankTotallyReal.cor_abelian_variety_twisted_bsd",
+    "BSDRankTotallyReal.cor_abelian_variety_intermediate_rank",
+    "BSDRankTotallyReal.twoTorsionSubgroup_normal_elem_abelian",
+    "BSDRankTotallyReal.commuting_conjugations_elem_abelian_normal",
+    "BSDRankTotallyReal.weierstrass_j_invariant_model_spec",
+    "BSDRankTotallyReal.isogeny_evaluation_equiv",
+    "BSDRankTotallyReal.rat_dual_tensor_rat_real_part",
+    "BSDRankTotallyReal.tensor_hom_multiplicity_sum",
+    "BSDRankTotallyReal.equiv_of_character_eq",
+    "BSDRankTotallyReal.non_split_q8_sign_orbits",
+    "BSDRankTotallyReal.systems_nonvacuous"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
