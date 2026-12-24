@@ -1,33 +1,30 @@
 # The Birch and Swinnerton-Dyer Rank Conjecture Proven Over Every Totally Real Field
 
-**Author:** Dave Goel ([ORCID: 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**MathPreprints:** [mathpreprints.org/KQURO.JYFKV](https://mathpreprints.org/KQURO.JYFKV)  
-**Version:** `v3` (First version: December 21, 2026, 10:01 UTC; This version: 2026-12-24, 17:00 UTC; mathematics unchanged since `v1`)  
-**Preprint:** [Zenodo (`v3`): 10.5281/zenodo.25607697](https://doi.org/10.5281/zenodo.25607697) · [Zenodo (`v2`): 10.5281/zenodo.25490669](https://doi.org/10.5281/zenodo.25490669) · [Zenodo (`v1`): 10.5281/zenodo.25482806](https://doi.org/10.5281/zenodo.25482806) · [Latest version (Zenodo): 10.5281/zenodo.25482805](https://doi.org/10.5281/zenodo.25482805) · [Hexagon: 2612.05509](https://hexagonmath.org/2612.05509)  
-**GitHub release tags:** [`v3`](https://github.com/david44hello/paper_bsd_rank_totally_real/tree/v3) · [`v2`](https://github.com/david44hello/paper_bsd_rank_totally_real/tree/v2) · [`v1`](https://github.com/david44hello/paper_bsd_rank_totally_real/tree/v1) · **Cryptographic timestamp proofs:** [`timestamps/` on `main`](https://github.com/david44hello/paper_bsd_rank_totally_real/tree/main/timestamps)
-
-[Read the `v3` paper](bsd_rank_totally_real_v3.pdf) · [`v3` LaTeX source](bsd_rank_totally_real_v3.tex)
+**Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** `v4` (2026-12-24)  
+**Permanent record:** https://mathpreprints.org/KQURO.JYFKV  
+**Preprint (Zenodo, v4):** https://doi.org/10.5281/zenodo.25614194  
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25482805  
+**Hexagon Math:** https://hexagonmath.org/2612.05509
 
 ## Abstract
 
-We prove the Birch and Swinnerton-Dyer rank equality for every elliptic curve over every totally real number field. For a curve defined over such a field the equality persists over every intermediate field of a finite abelian extension of a totally real overfield, including nonnormal fields of mixed signature. For a Galois extension of this kind we prove the Birch–Swinnerton-Dyer–Deligne–Gross multiplicity formula for each Artin character with rational real part. We also treat curves over imaginary quadratic fields and their multiquadratic base changes, and curves over CM fields with totally real j-invariant different from 0 and 1728. The proof descends Chandler's rank theorem for modular elliptic curves using potential modularity and cyclic induction. A decomposition of permutation representations into inductions of quadratic characters handles the nonreal fields. The result concerns the order of vanishing alone.
-
-## Lean 4 Formalization (Partial; Full Formalization Forthcoming)
-
-The existing partial Lean 4.35.0 formalization preserved in [`lean/`](lean/) (unchanged from tag `v2`; checked with `lake comparator` using `nanoda 0.4.32`) contains 28 compared statements: 16 proved unconditionally (14 supporting mathematical results and 2 checks) and 12 proved from explicit hypotheses passed as theorem inputs (not custom Lean axioms). An audit of the `v2` formalization found that 25 of its 62 explicit hypotheses are steps of this paper itself alongside external citations and standard arithmetic-interface facts; full Lean formalization is forthcoming. See [`lean/README.md`](lean/README.md), [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv), and [`comparator/README.md`](comparator/README.md) for the exact breakdown.
+We prove the Birch and Swinnerton-Dyer rank equality for every elliptic curve over every totally real number field, with no modularity assumption. For a curve defined over such a field, the equality persists over every subextension (containing the base field) of a finite abelian extension of a finite totally real extension, including nonnormal fields of mixed signature. For a Galois extension of this kind, we prove the Birch–Swinnerton-Dyer–Deligne–Gross multiplicity formula for each Artin character with rational real part. Building on modularity over imaginary quadratic fields, we also treat finite multiquadratic base changes of curves over imaginary quadratic fields, and curves over CM fields with totally real j-invariant different from 0 and 1728. Combining our earlier uniform potential modularity and twisted L-function continuation theorems (holomorphic at s=1) with Chandler's rank theorem for modular elliptic curves, we use cyclic induction on totally real bases and sign-orbit decompositions for nonreal extensions. The result concerns the order of vanishing alone.
 
 ## Contents
 
-- `bsd_rank_totally_real_v3.pdf` — Preprint PDF (`v3`, 7 pages; MD5 `4828a33fcdbe840d759024158bf06ac9`)
-- `bsd_rank_totally_real_v3.tex` — Complete standalone LaTeX source (`v3`; MD5 `b3d6417b9cef0920cd1642670b04a896`)
-- `lean/` — Partial Lean 4.35.0 formalization preserved from `v2` ([`lean/README.md`](lean/README.md))
-- `comparator/` — Sandboxed `lake comparator` challenge (`Challenge.lean`), configuration (`comparator.json`), and guide (`nanoda 0.4.32`)
-- `SHA256SUMS` — SHA-256 checksums for the `v3` release files (excluding `timestamps/`)
+- `paper/bsd_rank_totally_real_v4.pdf`: the paper (v4, 12 pages).
+- `paper/bsd_rank_totally_real_v4.tex`: its LaTeX source.
+- `paper/fig1_bsd_landscape.pdf, paper/fig2_d8_lattice.pdf`: the figures.
+- `lean/` and `comparator/`: the Lean 4 formalization.
+- `SHA256SUMS`: checksums of the files.
+
+Earlier versions remain available at their tags.
 
 ## License
 
-- Manuscript (`bsd_rank_totally_real_v3.pdf`, `bsd_rank_totally_real_v3.tex`, and earlier tagged manuscript versions): Copyright (C) Dave Goel 2026–present. All rights reserved.
-- Lean 4 formalization companion, comparator configuration, and repository documentation (`lean/`, `comparator/`, and root documentation): Copyright (C) Dave Goel 2026–present. Licensed under the Apache License, Version 2.0; see [`LICENSE`](LICENSE) and [`LICENSE-APACHE`](LICENSE-APACHE).
+- The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now. Apache License, Version 2.0.
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs

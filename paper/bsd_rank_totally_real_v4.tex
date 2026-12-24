@@ -1,0 +1,741 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,array,booktabs,enumitem,graphicx,microtype,xurl}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+
+\dimen\footins=9.2in
+\skip\footins=6pt plus 4pt minus 2pt
+\renewcommand{\topfraction}{0.96}
+\renewcommand{\textfraction}{0.03}
+\renewcommand{\floatpagefraction}{0.85}
+
+\hypersetup{
+  pdftitle={The Birch and Swinnerton-Dyer Rank Conjecture Proven Over Every Totally Real Field},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{openquestion}[theorem]{Open Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\Frob}{Frob}
+\setlength{\emergencystretch}{2em}
+
+\title[Birch and Swinnerton-Dyer Rank Over Totally Real Fields]{The Birch and Swinnerton-Dyer Rank Conjecture Proven Over Every Totally Real Field}
+\author{Dave Goel}
+\subjclass[2020]{Primary 11G40; Secondary 11G05, 11F80, 11R42}
+\keywords{Birch and Swinnerton-Dyer conjecture, elliptic curves, totally real fields, potential modularity, Artin twists}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25482806}{December 21, 2026, 10:01 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/KQURO.JYFKV}{mathpreprints.org/KQURO.JYFKV}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We prove the Birch and Swinnerton-Dyer rank equality for every elliptic curve over every totally real number field, with no modularity assumption. For a curve defined over such a field, the equality persists over every subextension (containing the base field) of a finite abelian extension of a finite totally real extension, including nonnormal fields of mixed signature. For a Galois extension of this kind, we prove the Birch--Swinnerton-Dyer--Deligne--Gross multiplicity formula for each Artin character with rational real part. Building on modularity over imaginary quadratic fields, we also treat finite multiquadratic base changes of curves over imaginary quadratic fields, and curves over CM fields with totally real $j$-invariant different from $0$ and $1728$. Combining our earlier uniform potential modularity and twisted $L$-function continuation theorems (holomorphic at $s=1$) with Chandler's rank theorem for modular elliptic curves, we use cyclic induction on totally real bases and sign-orbit decompositions for nonreal extensions. The result concerns the order of vanishing alone.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/KQURO.JYFKV}{mathpreprints.org/KQURO.JYFKV} and \href{https://github.com/david44hello/paper_bsd_rank_totally_real/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-21, 10:00 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25482806}{doi:10.5281/zenodo.25482806} (latest \href{https://doi.org/10.5281/zenodo.25482805}{25482805}) \textperiodcentered{} \href{https://github.com/david44hello/paper_bsd_rank_totally_real/tree/v1}{GitHub v1}
+\item \textbf{2026-12-21, 13:45 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25490669}{doi:10.5281/zenodo.25490669} \textperiodcentered{} \href{https://github.com/david44hello/paper_bsd_rank_totally_real/tree/v2}{GitHub v2} \textperiodcentered{} \href{https://hexagonmath.org/2612.05509}{Hexagon 2612.05509}
+\item \textbf{2026-12-24, 17:00 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25607697}{doi:10.5281/zenodo.25607697} \textperiodcentered{} \href{https://github.com/david44hello/paper_bsd_rank_totally_real/tree/v3}{GitHub v3}
+\item \textbf{2026-12-24, 21:12 UTC} --- v4: \href{https://doi.org/10.5281/zenodo.25614194}{doi:10.5281/zenodo.25614194} \textperiodcentered{} \href{https://github.com/david44hello/paper_bsd_rank_totally_real/tree/v4}{GitHub v4}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{Introduction}
+\suppressfloats[t]
+\begin{figure}[t!]
+\centering
+\includegraphics[width=0.92\textwidth]{fig1_bsd_landscape.pdf}
+\caption{Minkowski signature plane $(r_1,r_2)$ for number fields of degree $d=r_1+2r_2$. (a)~Previously known rank equalities: all elliptic curves over totally real fields of degree $d=1,2,3$ \cite{Chandler,DNS2020,FLHS2015,OAI_BSD} and imaginary quadratic fields $(0,1)$ \cite{Chandler,OAI030}, partial $d=4$ modularity when $\sqrt{5}\notin F$ \cite{Box2022}, CM or modular curves for $d\ge 4$ \cite{Chandler}, and abelian $K/\Q$ for curves defined over $\Q$ \cite[Theorem~B]{Chandler}. (b)~This paper: modularity is removed along the entire totally real axis $r_1\ge 1$ (Proposition~\ref{prop:base}); base-changed curves and rational-real-part Artin twists realize every even-$r_1$ mixed signature via subextensions of abelian extensions of totally real overfields (Theorem~\ref{thm:main}(1), including nonnormal fields such as $\Q(\sqrt[4]{2})$ at $(2,1)$ and $\Q(\alpha)$, $\alpha^4=-2$, at $(0,2)$); curves over CM fields with $j\in F^+\setminus\{0,1728\}$ cover every $r_1=0, r_2\ge 2$ (Corollary~\ref{cor:realj}, where $F^+$ denotes the maximal totally real subfield, written $F$ there), while multiquadratic extensions of imaginary quadratic fields cover $r_2=2^k$ for base-changed curves (Theorem~\ref{thm:main}(2)). Odd-$r_1$ mixed signatures ($r_1\ge 1, r_2\ge 1$, such as $\Q(\sqrt[3]{2})$ at $(1,1)$) and arbitrary non-CM curves over general nonreal fields remain open.}
+\label{fig:landscape}
+\end{figure}
+
+Let $E$ be an elliptic curve defined over a number field $F$. The rank part of the Birch and Swinnerton-Dyer conjecture asserts that the algebraic rank $\rk E(F)$ of its group of rational points equals the order of vanishing $\ord_{s=1} L(E/F,s)$ of its Hasse--Weil $L$-function at the central point $s=1$. Birch and Swinnerton-Dyer formulated the conjecture over $\Q$ from numerical tables \cite{BSD1963,BSD1965}, Tate extended it to abelian varieties over arbitrary global fields \cite{Tate1966}, and the Clay Mathematics Institute selected it as one of the seven Millennium Prize Problems \cite{Wiles2000}.
+
+\begin{table}[t]
+\centering
+\caption{Summary of Birch and Swinnerton-Dyer rank results across number field classes.}
+\label{tab:coverage}
+\renewcommand{\arraystretch}{1.15}
+\small
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.31\textwidth} >{\raggedright\arraybackslash}p{0.29\textwidth} >{\raggedright\arraybackslash}p{0.34\textwidth}@{}}
+\toprule
+Field and curve class & Previously known & This paper \\
+\midrule
+Totally real $F$ ($d\ge 1$), all $E/F$ & All curves for $d\le 3$ \cite{Chandler,DNS2020,FLHS2015,OAI_BSD}; $d=4$ modular if $\sqrt{5}\notin F$ \cite{Box2022}; CM or modular curves for $d\ge 4$ \cite{Chandler} & All elliptic curves in every degree $d\ge 1$, modularity removed (Proposition~\ref{prop:base}) \\
+Imaginary quadratic $F$, all $E/F$ & All curves \cite{Chandler,OAI030} & Extended to finite multiquadratic $P/F$ (Theorem~\ref{thm:main}(2)) \\
+Mixed signature $K$ (even $r_1\ge 2$), $E/F$ base-changed & Open in general (abelian $K/\Q$ is totally real or totally imaginary) & Every subextension of abelian over totally real, nonnormal allowed (Theorem~\ref{thm:main}(1)) \\
+CM field $K$ ($j(E)\in F^+\setminus\{0,1728\}$) & Imaginary quadratic $K$ \cite{Chandler,OAI030}; abelian $K/\Q$ for $E/\Q$ \cite[Theorem~B]{Chandler} & All such $E/K$ and finite multiquadratic $M/K$ (Corollary~\ref{cor:realj}) \\
+Artin twists & Abelian $K/\Q$ for $E/\Q$, including irrational real parts \cite[Theorem~B]{Chandler} & For $P/F, E/F$ as in Theorem~\ref{thm:main}, every $\tau$ with $\operatorname{Re}\chi_{\Ind_H^G\tau}$ rational \\
+Abelian varieties $B/K$ & $\mathrm{GL}_2$-type over $\Q$ \cite{ChandlerGL} & $P$-isogenous to $\prod_i E_i^{n_i}$, pairwise nonisogenous over $P$, with $\operatorname{End}_P(E_i)=\Z$ (Corollary~\ref{cor:forms}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Classical progress focused on small ranks and low-degree base fields. Coates and Wiles \cite{CW1977} handled rank zero for curves with complex multiplication, Gross--Zagier \cite{GZ1986} and Kolyvagin \cite{Kolyvagin1990} settled analytic rank at most one for modular curves over $\Q$, and Zhang \cite{Zhang2001} extended that low-rank machinery to modular curves over totally real fields under parity hypotheses. On the automorphy side, modularity of all elliptic curves over a totally real field $F$ of degree $d=[F:\Q]$ was established for $d=1$ by Breuil--Conrad--Diamond--Taylor \cite{BCDT2001}, for $d=2$ by Freitas--Le Hung--Siksek \cite{FLHS2015}, for $d=3$ by Derickx--Najman--Siksek \cite{DNS2020}, and for $d=4$ with $\sqrt{5}\notin F$ by Box \cite{Box2022}. For $d=4$ with $\sqrt{5}\in F$ and for every $d\ge 5$, modularity over $F$ itself remains open in general.
+
+Recent work settled the rank equality in all ranks over $\Q$ and for modular curves. OpenAI proved modularity of all elliptic curves over imaginary quadratic fields \cite{OAI030}, the rank equality over $\Q$ \cite{OAI_BSD}, and finiteness of Tate--Shafarevich groups over number fields \cite{OAI_Sha}. Chandler \cite[Theorem~A]{Chandler} then proved the rank equality at every rank for CM curves and for modular elliptic curves over totally real and imaginary quadratic fields.
+
+In this paper we remove the modularity hypothesis over every totally real number field, in every degree $d\ge 1$ and at every rank. When $E$ is defined over a totally real base, we also carry the rank equality up to every intermediate field of a finite abelian extension of a totally real overfield; this class includes nonnormal fields of mixed signature. We handle multiquadratic extensions of imaginary quadratic fields by the same mechanism, and we establish the equivariant multiplicity formula for Artin characters with rational real part. Two corollaries then treat curves over CM fields with totally real $j$-invariant different from $0$ and $1728$ and abelian varieties that split into elliptic factors over the Galois closure. Figure~\ref{fig:landscape} maps these results across the Minkowski signature plane $(r_1,r_2)$.
+
+We use arithmetic normalization, with center $s=1$. A finite $L$-function includes the local factors at bad primes. For an Artin twist we tensor first cohomology with the given finite representation, take inertia invariants and use geometric Frobenius. We fix coefficient identifications $\overline{\Q}_\ell\simeq\C$ as necessary. Taking the opposite convention on the twisting character exchanges duals and does not affect the order identities below.
+
+\begin{theorem}\label{thm:main}
+Let $P/F$ be a finite Galois extension with group $G$, allowing
+$P=F$. Suppose that either
+\begin{enumerate}
+\item $F$ is totally real and $P$ is abelian over a totally real
+intermediate field, or
+\item $F$ is imaginary quadratic and $P/F$ is multiquadratic.
+\end{enumerate}
+For every elliptic curve $E/F$ and every intermediate field $K=P^H$,
+\[
+      \ord_{s=1}L(E/K,s)=\rk E(K).
+\]
+More generally, if $\tau$ is a complex representation of $H$ and
+the character of $\Ind_H^G\tau$ has rational real part at every
+element, then
+\[
+ \ord_{s=1}L(E/K,\tau,s)=
+ \dim_\C\operatorname{Hom}_H(\tau,E(P)\otimes_{\Z}\C).
+\]
+In case~(1) the untwisted assertion holds over every subextension
+containing $F$ of any finite abelian extension of a finite totally
+real extension of $F$, with no normality assumption over $F$.
+\end{theorem}
+
+The second identity is a case of the Birch--Swinnerton-Dyer--Deligne--Gross conjecture as formulated by Dokchitser and Dokchitser \cite[Conjecture~1.1]{DD}. The rational real-part condition includes every rational-valued character as well as all one-dimensional characters of order three, four, or six. Since an equality for a rational sum of characters alone need not pin down the individual orders, we separate dual pairs using the functional equation. We make no assertion about leading coefficients.
+
+We note two points of scope. We distinguish a \emph{CM curve}, meaning an elliptic curve that admits extra endomorphisms over $\overline{F}$, from a \emph{CM field}, meaning a totally imaginary quadratic extension of a totally real field $F^+$ (denoted $F$ in Corollary~\ref{cor:realj}). Over totally real and imaginary quadratic bases, Chandler \cite[Theorem~A]{Chandler} settles CM curves without any modularity hypothesis, while Corollary~\ref{cor:realj} treats arbitrary curves (including non-CM curves) defined directly over a CM field $K$ when $j(E)\in F^+\setminus\{0,1728\}$.
+
+We also note a parity constraint on mixed signatures. Every nonreal intermediate field $K=P^H$ in case~(1) of Theorem~\ref{thm:main} has an even number of real embeddings $r_1(K)$, as we verify in Section~\ref{sec:signs}; thus odd-$r_1$ mixed fields such as $\Q(\sqrt[3]{2})$ cannot arise from case~(1). Conversely, every mixed signature $(2a,b)$ with $a,b\ge 1$ occurs: we pick a totally real field $R$ of degree $a+b$, choose $\alpha\in R^\times$ positive at $a$ real places and negative at $b$ real places by weak approximation, and set $K=R(\sqrt{\alpha})$. Table~\ref{tab:coverage} compares our results with earlier work.
+
+\medskip
+\noindent\textbf{Inputs and strategy.}
+We take Chandler's modular rank theorem \cite{Chandler} as our arithmetic input. His Theorem~B also treats individual characters of abelian extensions of $\Q$ for curves over $\Q$ outside our rational real-part condition, and his companion paper \cite{ChandlerGL} treats abelian varieties of $\mathrm{GL}_2$-type over $\Q$. Over an imaginary quadratic field $F$, we obtain the untwisted rank equality immediately once we combine \cite{Chandler} with OpenAI's modularity theorem \cite{OAI030}.
+
+Over a totally real field $F$ of arbitrary degree, we do not know that $E$ is modular over $F$, so we descend from an auxiliary extension. Our uniform potential modularity theorem \cite{GoelPM} gives a finite totally real Galois extension $H/F$ such that $E$ is modular over the fixed field $H^C$ of every cyclic subgroup $C\le\Gal(H/F)$. We apply rational induction on cyclic subgroups (Lemma~\ref{lem:cycbasis}) to write $n\,\rk E(F)$ as an integral combination of the ranks $\rk E(H^C)$. We invoke \cite{GoelGRH} solely for meromorphic continuation of $L(E/F,s)$ and holomorphy at $s=1$ (no deduction of the rank from a zero-free region is involved), which lets us read off the order equality without choosing an $n$-th root (Proposition~\ref{prop:base}).
+
+For nonreal extensions $K=P^H$, we let $A\trianglelefteq G$ be the elementary abelian $2$-subgroup containing all complex conjugations, and we decompose $\C[G/H]$ into orbits of sign characters on $A/(A\cap H)$ (Lemma~\ref{lem:signorbits}). Each orbit induces a quadratic twist over a subfield of $P^A$, where Proposition~\ref{prop:base} already holds. In this way we express $\rk E(K)$ as a finite sum of ranks of quadratic twists over totally real fields when $F$ is totally real, or over $F$ itself when $F$ is imaginary quadratic; we then deduce the twisted multiplicity formulas from the functional equation in \cite{GoelGRH}.
+
+\section{Descent of the rank equality}\label{sec:descent}
+
+We first record the classical Artin cyclic induction identity in the form that permits descent using only \emph{untwisted} rank equalities over cyclic fixed fields.
+
+\begin{lemma}\label{lem:cycbasis}
+For a finite group $G$, choose one cyclic subgroup $C$ from each
+conjugacy class of cyclic subgroups. The permutation characters
+$\Ind_C^G{\bf 1}$ form a basis over $\Q$ of the space of
+$\Q$-valued functions on $G$ depending only on the conjugacy class of
+the cyclic subgroup generated by the argument. This space contains
+every rational-valued complex character.
+\end{lemma}
+
+\begin{proof}
+The value of $\Ind_C^G{\bf 1}$ at a generator of $D$ counts the
+cosets in $G/C$ fixed by $D$. It vanishes unless $D$ is conjugate to
+a subgroup of $C$, and equals $|N_G(C)|/|C|$ for $D=C$. Ordering the
+subgroups by size gives a triangular matrix with nonzero diagonal.
+Replacing an element by another generator of its cyclic subgroup
+applies a cyclotomic automorphism to the sum of its eigenvalues in
+any complex representation. This fixes a rational trace.
+\end{proof}
+
+For a finite Galois extension $H/F$ with group $G$ and $E/F$, write
+$V=E(H)\otimes_{\Z}\C$. For every subgroup $D\le G$, put $K=H^D$.
+The two interpretations of the same permutation representation are
+\begin{align}
+ \langle \Ind_D^G{\bf 1},V\rangle_G
+   &= \dim_{\C} V^D=\rk E(K),\label{eq:permrk}\\
+ L(E/F,\Ind_D^G{\bf 1},s)&=L(E/K,s).\label{eq:permL}
+\end{align}
+Here and below $L$ includes all finite factors. The first identity
+follows by Frobenius reciprocity and the fact that taking invariants
+commutes with extension of scalars to $\C$ (use the kernel of the
+simultaneous differences $d-1$).
+
+For the second identity, at $v$ choose a coefficient prime away from
+the residue characteristic. Tensor the first \'etale cohomology of $E$
+with the permutation module on the embeddings of $K$ over $F$.
+On restriction to a decomposition group at $v$ the orbits correspond
+to $w\mid v$ in $K$. In the orbit for $w$, inertia has $f_{w/v}$
+orbits, cyclically permuted by geometric Frobenius. On each such
+orbit an invariant vector is determined by its value at a representative,
+fixed by the inertia stabilizer there. At the chosen embedding that
+stabilizer is the inertia group for $K_w$. The return map is geometric
+Frobenius at $w$, since one can multiply the $f_{w/v}$-th power of
+the downstairs Frobenius by an inertia element to fix the embedding.
+Thus the determinant for that cycle is the upstairs determinant with
+variable $(q_v^{-s})^{f_{w/v}}=q_w^{-s}$, where $q_v$ and $q_w$ are
+residue cardinalities. This argument takes invariants on the tensor
+product and works also at ramified places and at bad reduction.
+It proves \eqref{eq:permL} first in the half-plane of absolute convergence.
+
+\begin{proposition}\label{prop:base}
+Let $F$ be totally real or imaginary quadratic. Every elliptic curve
+$E/F$ satisfies
+\[
+                  \ord_{s=1}L(E/F,s)=\rk E(F).
+\]
+\end{proposition}
+
+\begin{proof}
+Chandler \cite[Theorem~A, p.~1, and \S10.6]{Chandler} proves this
+formula over both types of fields for CM curves without any further
+hypothesis, and for non-CM curves assuming modularity over the field
+in question. The CM case includes curves whose endomorphisms are
+defined only over an extension \cite[\S5.3]{Chandler}. We henceforth
+assume that $E$ has no geometric complex multiplication.
+
+We make explicit the modularity criterion we use over a field $K$ of
+one of these types. Suppose a unitary cuspidal representation $\pi$
+of $\mathrm{GL}_2(\mathbb A_K)$ has the prescribed unitary parameters
+of $E$ everywhere. Put $u=s-\tfrac12$. At each finite place, the
+arithmetic parameter of $H^1$ is the unitary one twisted by
+$|\cdot|^{-1/2}$, so on the inertia invariants in the monodromy kernel
+we have $L_v(E,s)=L_v(\pi,u)$. The twist leaves the conductor unchanged.
+At a complex place the two characters are $(z/|z|)^{\pm1}$, and at a
+real place the parameter is induced from $z/|z|$. Thus with
+$\Gamma_{\C}(s)=2(2\pi)^{-s}\Gamma(s)$ the archimedean factor is
+$\Gamma_{\C}(u+1/2)^{[K:\Q]}$ in total. The absolute conductor
+$Q_K=|\operatorname{disc}K|^2\operatorname{N}_{K/\Q}\mathfrak f_{E/K}$
+is the same on both sides, by equality of the full local parameters.
+In centered normalization the two completion multipliers are identically
+$Q_K^{(s-1)/2}=Q_K^{(u-1/2)/2}$. This verifies Chandler's matching
+condition, including the completion. For imaginary quadratic $F$,
+OpenAI \cite[Theorem~1.1 and \S9]{OAI030} supplies exactly this cuspidal
+representation over $F$ itself, with the freedom to choose the coefficient prime at
+each finite place. This proves the imaginary quadratic case.
+
+Suppose now that $F$ is totally real. By
+\cite[Theorem~A, p.~2, and \S2.3, p.~10]{GoelPM}, there is a finite
+totally real Galois extension $H/F$ such that $E$ has the indicated
+cuspidal realization over $H^C$ for every cyclic subgroup $C$ of
+$G=\Gal(H/F)$. Indeed, take the normal closure in that theorem,
+use the first symmetric power, and note that every cyclic group is
+solvable. Each $H^C$ is totally real, so Chandler gives the rank
+equality over all these fields.
+
+By Lemma~\ref{lem:cycbasis} there are integers $n>0$ and $a_C$ with
+\[
+      n{\bf 1}_G=\sum_C a_C\Ind_C^G{\bf 1}.
+\]
+Taking inner products with $V$ and applying \eqref{eq:permrk} gives
+$n\rk E(F)=\sum_C a_C\rk E(H^C)$. Multiplicativity of the Euler
+determinants and \eqref{eq:permL} give
+\[
+      L(E/F,s)^n=\prod_C L(E/H^C,s)^{a_C}.
+\]
+The left-hand base $L(E/F,s)$ itself has meromorphic continuation
+by \cite[Theorem~3.1 and \S3.2]{GoelGRH} with all auxiliary fields
+equal to $F$, one exponent $1$ and trivial twist. It is holomorphic
+at $s=1$, corresponding to $u=1/2$. Hence the displayed identity
+continues meromorphically without making a choice of an $n$-th root.
+Taking orders at $1$ gives
+\[
+ n\ord_{s=1}L(E/F,s)
+   =\sum_C a_C\ord_{s=1}L(E/H^C,s)
+   =\sum_C a_C\rk E(H^C)=n\rk E(F).\qedhere
+\]
+\end{proof}
+
+\section{Intermediate fields and Artin twists}\label{sec:signs}
+
+Let $E/F$ be an elliptic curve, let $P/F$ be finite Galois with
+group $G$, and put $V=E(P)\otimes_{\Z}\C$. We treat two cases.
+\begin{enumerate}
+\item $F$ is totally real and $P$ is abelian over a totally real
+intermediate field.
+\item $F$ is imaginary quadratic and $P/F$ is multiquadratic.
+\end{enumerate}
+In the first case we may take the totally real intermediate field
+to be Galois over $F$ by taking its normal closure inside $P$.
+Write $B$ for the abelian group over this field. Then
+$A=B[2]=\{b\in B:b^2=1\}$ is normal in $G$, and $R=P^A$ is totally
+real. Indeed, in every embedding of $P$ into $\C$, complex conjugation
+fixes $F$ pointwise, so preserves the image of $P$ by normality.
+It fixes the given totally real field and has order dividing two,
+so belongs to $A$. In the second case take $A=G$ and $R=F$.
+In both cases $A$ is elementary abelian and every intermediate field
+of $R/F$ is covered by Proposition~\ref{prop:base}.
+
+\subsection{Permutation representations from signs}
+
+Every subgroup $J_\chi$ constructed below contains $A$, so each fixed field $P^{J_\chi}$ lies inside $R$ and falls under Proposition~\ref{prop:base}. For $H\le G$ write $D=AH$ and $S=A\cap H$. The $H$-action by
+conjugation on $A/S$ induces an action on its character group.
+For a character $\chi$ write $H_\chi$ for its stabilizer in $H$ and set
+\[
+ J_\chi=AH_\chi,\qquad
+ \widetilde\chi(ah)=\chi(aS)\quad(a\in A,\ h\in H_\chi).
+\]
+This is well defined because $A\cap H_\chi=S$, and is a homomorphism
+because $H_\chi$ fixes $\chi$. It takes values in $\{1,-1\}$.
+
+\begin{lemma}\label{lem:signorbits}
+There is an isomorphism
+\[
+  \C[G/H]\simeq
+  \bigoplus_{\chi\in H\backslash\widehat{A/S}}
+       \Ind_{J_\chi}^{G}\widetilde\chi ,
+\]
+where we use one representative of each orbit.
+\end{lemma}
+\begin{proof}
+Identify $D/H$ with $A/S$ by $aH\leftrightarrow aS$.
+Elements of $A$ act by translation, and $H$ acts by conjugation.
+In $\C[D/H]$ the vectors
+\[
+ e_\chi=\sum_{aS\in A/S}\chi(aS)^{-1}[aH]
+\]
+form a basis by character orthogonality. Translation by $b\in A$
+multiplies $e_\chi$ by $\chi(bS)$, and $h\in H$ sends it to
+$e_{h\chi}$. Thus the lines in each orbit afford
+$\Ind_{J_\chi}^{D}\widetilde\chi$, by mapping the coset translates
+of the inducing line to those of $\C e_\chi$. Induce to $G$ and use
+transitivity. This works even when the extension of $G/A$ by $A$
+does not split.
+\end{proof}
+
+\subsection{Ranks over the fixed fields}
+
+Write $L(E/F,\rho,s)$ for the finite $L$-function twisted by
+a complex representation $\rho$ of $G$, using geometric Frobenius
+on first cohomology. Set
+\[
+ a(\rho)=\ord_{s=1}L(E/F,\rho,s),\qquad
+ m(\rho)=\dim_{\C}\operatorname{Hom}_G(\rho,V).
+\]
+For continuation of each individual twist apply
+\cite[Theorem~3.1, pp.~10--11]{GoelGRH} with $T=X=Y=F$,
+the extension $R/F$ above and the single exponent $1$.
+Indeed $R/F$ is Galois, totally real or CM, and $P/R$ is abelian.
+The unitary variable there is $u=s-1/2$. All factors at infinity
+and conductor powers are units at $s=1$. By the functional equation,
+the self-duality of the unitary elliptic parameter gives
+$a(\rho)=a(\rho^\vee)$. Also $m(\rho)=m(\rho^\vee)$ since $V$ is
+defined over $\Q$. Both functions are additive under direct sum.
+
+For $J\le G$, put $K=P^J$. Given a sign character
+$\eta:J\to\{1,-1\}$, let $E^\eta/K$ denote the quadratic twist of
+$E_K$, allowing $\eta=1$. Then
+\begin{align}
+ L(E/F,\Ind_J^G\eta,s)&=L(E^\eta/K,s),\label{eq:signanalytic}\\
+ m(\Ind_J^G\eta)&=\rk E^\eta(K).\label{eq:signalgebraic}
+\end{align}
+For \eqref{eq:signanalytic}, tensoring with the induced character
+induces the restriction of the elliptic parameter tensored with
+$\eta$. The twisting isomorphism over $P$ identifies this latter
+parameter with that of $E^\eta$ since $[-1]$ acts by $-1$ on first
+cohomology. At each finite $v$ the local inductions run over $w\mid v$
+of $K$. For each $w$, geometric Frobenius on inertia invariants
+cycles $f_{w/v}$ copies of the upstairs invariant space, with return
+map the upstairs Frobenius, as in \eqref{eq:permL}. Here $f_{w/v}$ is the residue degree,
+so $q_v^{f_{w/v}}=q_w$ for residue cardinalities $q_v,q_w$.
+In Weil--Deligne notation these invariants are taken on the
+monodromy kernel \emph{after} twisting, which allows cancellation of
+ramification. This is the induction identity of
+\cite[\S\S3.2--3.3, pp.~10--12]{GoelGRH} and includes bad reduction.
+For \eqref{eq:signalgebraic}, Frobenius reciprocity gives the
+$\eta$-eigenspace of $J$ on $V$. The same twisting isomorphism
+identifies it with the invariants on $E^\eta(P)\otimes_{\Z}\C$,
+namely $E^\eta(K)\otimes_{\Z}\C$ by averaging.
+
+Apply these identities with $J=J_\chi$ and $\eta=\widetilde\chi$.
+Since $P^{J_\chi}\subseteq R$, Proposition~\ref{prop:base} gives
+$a=m$ on every summand in Lemma~\ref{lem:signorbits}. Applying the
+identities also to $J=H$ and the trivial character proves
+\begin{equation}\label{eq:orbitformula}
+ \ord_{s=1}L(E/P^H,s)=\rk E(P^H)
+   =\sum_{\chi\in H\backslash\widehat{A/S}}
+        \rk E^{\widetilde\chi}(P^{J_\chi}).
+\end{equation}
+
+This also treats every intermediate field of a finite abelian
+extension of a finite totally real overfield of $F$ in case~(1),
+even if the larger field is not normal over $F$. Indeed, take
+the normal closures of both fields over $F$. The smaller closure is
+totally real. Over it the larger closure is a compositum of abelian
+extensions, obtained by base change from the conjugate extensions.
+
+In case~(1), this structure immediately forces every nonreal intermediate field $K=P^H$ ($r_2(K)\ge 1$) to have even $r_1(K)$. Because $K$ is not totally real, $A\not\subseteq H$, and since $A\trianglelefteq G$ is normal, every $A$-orbit on $G/H$ has even size $[A:A\cap H]=2^m\ge 2$. For each real embedding $\iota\colon F\hookrightarrow\R$, the complex conjugation $c\in A$ of an embedding $P\hookrightarrow\C$ extending $\iota$ commutes with $A$ and therefore fixes either all or none of the cosets in each $A$-orbit, so $2^m$ divides the number of real embeddings of $K$ above $\iota$; summing over $\iota$ yields $2^m\mid r_1(K)$.
+
+\subsection{Individual multiplicities}
+
+For rational-valued characters, Lemma~\ref{lem:cycbasis} expresses
+a positive integer multiple as an integral linear combination of
+permutation characters. On these we just proved $a=m$. Both
+functions extend additively to virtual representations, so division
+of the resulting numerical equality proves $a(\rho)=m(\rho)$.
+This argument requires no model of $\rho$ over $\Q$.
+If the real part of the character is rational-valued, apply the result
+to $\rho\oplus\rho^\vee$. The dual equalities above give
+$2a(\rho)=2m(\rho)$.
+
+More generally for $K=P^H$ and a representation $\tau$ of $H$ the
+same conclusion holds over $K$ whenever the character of
+$\Ind_H^G\tau$ has rational real part. Indeed the induction identity
+works with the restricted elliptic parameter tensored with $\tau$,
+and Frobenius reciprocity gives the required multiplicity on
+$V|_H$. In particular this applies if the character of $\tau$ itself
+has rational real part, by the induced character formula.
+
+\subsection{Nonnormal quartic examples}
+
+Let $F=\Q$, $\beta=\sqrt[4]{2}>0$ and $P=\Q(\beta,i)$. Its Galois group
+$G=\Gal(P/\Q)$ is dihedral of order eight, generated by $r(\beta)=i\beta$,
+$r(i)=i$ and complex conjugation $c$. Indeed $X^4-2$ is Eisenstein at $2$,
+$\Q(\beta)$ is real, and $crc=r^{-1}$. Take $R=\Q(\sqrt2)$ and
+$A=\langle r^2,c\rangle\trianglelefteq G$, so $P^A=R$. Figure~\ref{fig:d8} displays the relevant subfield lattice inside $P$ and the resulting rank decompositions for two contrasting nonnormal quartic subfields.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.96\textwidth]{fig2_d8_lattice.pdf}
+\caption{Subfield lattice of the dihedral Galois closure $P=\Q(\sqrt[4]{2},i)$ (showing one representative for each nonnormal quartic conjugacy class). For any elliptic curve $E/\Q$, both the mixed-signature field $\Q(\sqrt[4]{2})$ and the totally imaginary field $\Q(\alpha)$ ($\alpha^4=-2$, which has no real quadratic subfield) decompose via \eqref{eq:orbitformula} into quadratic twists over $\Q$ and over the totally real field $R=\Q(\sqrt{2})$, sharing the twist term $\rk E^{(\sqrt{2})}(R)$.}
+\label{fig:d8}
+\end{figure}
+
+First consider the nonnormal quartic field $\Q(\beta)=\Q(\sqrt[4]{2})$,
+which has mixed signature (two real embeddings and one conjugate pair of
+nonreal embeddings). Its fixing subgroup is $H=\langle c\rangle\le A$,
+which is not normal in $G$. Here $S=A\cap H=\langle c\rangle$, so
+$A/S\simeq\langle r^2\rangle$ has order two and $H$ acts trivially on it.
+Thus both characters of $A/S$ are fixed by $H$, with $J_\chi=A$ and
+$P^{J_\chi}=R$. The trivial character contributes $\rk E(R)$, while the
+nontrivial sign character has kernel $\langle c\rangle$ and cuts out
+$R(\beta)/R=R(\sqrt{\sqrt2})/R$. Writing $E^{(d)}$ for the quadratic twist
+by the square class of $d$, \eqref{eq:orbitformula} gives
+\[
+ \rk E(\Q(\sqrt[4]{2}))
+ =\rk E(R)+\rk E^{(\sqrt2)}(R)
+ =\rk E(\Q)+\rk E^{(2)}(\Q)+\rk E^{(\sqrt2)}(R),
+\]
+where the second equality decomposes $\rk E(R)$ by the quadratic involution
+of $R/\Q$. The same sum gives $\ord_{s=1}L(E/\Q(\sqrt[4]{2}),s)$.
+
+Inside the same Galois closure $P$, the element $\alpha=(1+i)/\beta$
+satisfies $\alpha^4=-2$, and $H'=\langle r^{-1}c\rangle$ fixes precisely
+$\Q(\alpha)$, again by Eisenstein. Since $H'$ is not normal in $G$, the
+extension $\Q(\alpha)/\Q$ is also nonnormal; in contrast to $\Q(\beta)$, it
+is totally imaginary, contains $\Q(\sqrt{-2})$, and has no real quadratic
+subfield (since two distinct quadratic subfields would make it Galois).
+Here $S'=A\cap H'=1$, and $H'$ interchanges $c$ and $r^2c$ by conjugation.
+Besides the trivial character, the fixed sign on $A$ kills $r^2$ and sends
+$c$ to $-1$; its extension trivial on $H'$ cuts out $\Q(\sqrt{-2})/\Q$.
+The other two characters form a single $H'$-orbit with representative of
+kernel $\langle c\rangle$, cutting out $R(\beta)/R$. Thus
+\eqref{eq:orbitformula} gives
+\[
+ \rk E(\Q(\alpha))
+ =\rk E(\Q)+\rk E^{(-2)}(\Q)+\rk E^{(\sqrt2)}(R),
+\]
+and the same sum gives $\ord_{s=1}L(E/\Q(\alpha),s)$.
+
+\section{Curves and abelian varieties defined over the intermediate field}\label{sec:intermediate}
+
+In Section~\ref{sec:signs} the elliptic curve $E$ was defined over the totally real or imaginary quadratic base $F$ and then base-changed to $K=P^H$. Two short consequences of Theorem~\ref{thm:main} extend the rank equality to curves and abelian varieties defined directly over $K$: first to curves over a CM field whose $j$-invariant is totally real, and second to abelian varieties that split up to isogeny over $P$ into elliptic curves from $F$.
+
+\begin{corollary}\label{cor:realj}
+Let $K$ be a CM field with maximal totally real subfield $F$.
+Let $E/K$ have $j(E)\in F\setminus\{0,1728\}$.
+For any finite multiquadratic extension $M/K$, including $K$ itself,
+the rank equality holds for $E/M$. It also holds for all quadratic
+twists over $K$ of curves over $F$, including at the exceptional
+$j$-invariants.
+\end{corollary}
+
+\begin{proof}
+For $j\ne 0,1728$ use a curve $E_0/F$ with the indicated invariant,
+for instance $y^2=x^3-3tx-2t$ with $t=j/(j-1728)$.
+An isomorphism to $E$ over $\overline K$ has Galois conjugates
+differing by signs, since these are the only automorphisms fixing
+the origin. Thus it suffices in all cases to treat a quadratic
+twist of $(E_0)_K$, say by $\delta\in K^\times$.
+
+Let $P$ be the normal closure over $F$ of $M(\sqrt\delta)$.
+Then $B=\Gal(P/K)$ is elementary abelian, since $K/F$ is normal and
+the compositum of the conjugates is multiquadratic over $K$.
+Fix one complex conjugation $c$ on $P$. Every complex conjugation
+arising from an embedding of $P$ restricts nontrivially to $K$,
+so has the form $bc$ for $b\in B$. Since $(bc)^2=1$ and
+$b=b^{-1}$, such a $b$ commutes with $c$. Thus all the conjugations
+commute with one another. They generate a normal elementary abelian
+group whose fixed field is totally real. This proves that $P/F$
+satisfies the first case of Section~\ref{sec:signs}.
+
+Use the sign of $\Gal(P/M)$ acting on $\sqrt\delta$.
+Its induction to $\Gal(P/F)$ has integer character. The intermediate
+twist formula of Section~\ref{sec:signs} for $E_0$ therefore gives
+the assertion by \eqref{eq:signanalytic} and \eqref{eq:signalgebraic}.
+\end{proof}
+
+In particular this applies to every elliptic curve with complex
+multiplication over a CM field except possibly at $j=0,1728$.
+Indeed, for an imaginary quadratic order $\mathcal O$ the lattice
+$\mathcal O$ is stable under conjugation, so $j(\C/\mathcal O)$
+is real. Irreducibility of the class polynomial
+\cite[Corollary~21.2]{Suth} shows that every $j$ with this order has
+a real conjugate. An embedding carrying $j$ to that conjugate extends
+to an embedding of $K$. The inverse image of $\R$ under this embedding
+is $F$.
+
+\begin{corollary}\label{cor:forms}
+Take $P/F$ as in Section~\ref{sec:signs}, $K=P^H$, and an abelian
+variety $B/K$. Assume that over $P$ it is isogenous to
+$\prod_i E_i^{n_i}$, where the $E_i/F$ are elliptic curves, pairwise
+nonisogenous over $P$, with $\operatorname{End}_P(E_i)=\Z$.
+For every complex representation $\tau$ of $H$ whose character
+has rational real part,
+\[
+ \ord_{s=1} L(B/K,\tau,s)
+ =\dim_{\C}\operatorname{Hom}_H(\tau,B(P)\otimes_{\Z}\C).
+\]
+In particular the rank equality holds over $K$ and every intermediate
+field between $K$ and $P$.
+\end{corollary}
+
+\begin{proof}
+Put $W_i=\operatorname{Hom}_P(E_i,B)\otimes_{\Z}\Q$, with its natural
+$H$-action. Evaluation gives an $H$-equivariant isomorphism
+\[
+ \bigoplus_i W_i\otimes_\Q(E_i(P)\otimes_{\Z}\Q)
+       \longrightarrow B(P)\otimes_{\Z}\Q .
+\]
+Indeed, composing with a $P$-isogeny to the indicated product identifies
+the $W_i$ with the column spaces $\Q^{n_i}$ and evaluation with the
+coordinate decomposition. Isogenies are invertible up to rational
+multiples. The isogeny need not respect $H$, since evaluation itself
+is equivariant by functoriality. The same argument on rational Tate
+modules, followed by dualizing, gives an isomorphism over the absolute
+Galois group of $K$
+\[
+ H^1_{\mathrm{\acute et}}(B_{\overline K},\Q_\ell)
+  \simeq \bigoplus_i W_i^\vee\otimes_\Q
+       H^1_{\mathrm{\acute et}}((E_i)_{\overline K},\Q_\ell),
+\]
+where the action on $W_i^\vee$ factors through $H$. Thus the twisted finite
+$L$-function is the product for the $E_i/K$ with twists
+$W_{i,\C}^\vee\otimes_\C\tau$, including at bad primes.
+Each new character still has rational real part. Apply the intermediate
+twist formula to these factors and use tensor--Hom adjunction in the
+point decomposition. Replacing $H$ by any subgroup and taking the
+trivial twist proves the final assertion.
+\end{proof}
+
+\section{Discussion}\label{sec:discussion}
+
+In subsequent work we remove several restrictions of Theorem~\ref{thm:main} and Corollaries~\ref{cor:realj}--\ref{cor:forms}. In \cite{GoelCM} we prove the rank equality for every elliptic curve over every CM field with no assumption on $j(E)$, and we drop the rational real-part hypothesis to cover general nonabelian Artin twists of non-CM curves over totally real and CM bases. In \cite{GoelAV} we prove the rank equality and its equivariant Artin refinement in every dimension for potentially CM abelian varieties over arbitrary number fields and for abelian varieties with $F$-rational self-adjoint real multiplication of degree equal to their dimension over totally real and CM fields. We treat finitely generated fields of positive characteristic in \cite{GoelPosChar}.
+
+Four substantial problems lie outside all of those methods.
+
+\begin{conjecture}[Uniform potential modularity and rank descent over mixed-signature fields]\label{conj:mixed}
+Let $K$ be a number field of mixed signature, including odd-$r_1$ fields such as $K=\Q(\sqrt[3]{2})$ and non-abelian $S_4$-quartics of signature $(2,1)$. For every non-CM elliptic curve $E/K$, there exists a finite Galois extension $H/K$ such that $E$ is automorphic over every cyclic fixed field $H^C$, and cyclic descent yields the Birch--Swinnerton-Dyer--Tate rank equality $\ord_{s=1} L(E/K,s) = \rk E(K)$ \cite{Tate1966}.
+\end{conjecture}
+
+By the parity obstruction proved in Section~\ref{sec:signs}, sign-orbit descent cannot reach odd-$r_1$ mixed signatures such as $(1,1)$, and non-abelian Galois groups such as $S_4$ lie outside Theorem~\ref{thm:main}(1) even when $r_1$ is even. When $j(E)$ is not totally real, $E$ also fails to descend to a totally real subfield, so proving potential $\mathrm{GL}_2$-automorphy and an arithmetic intersection theorem over general non-CM fields is the central bottleneck.
+
+\begin{conjecture}[Equivariant leading-coefficient refinements]\label{conj:leading}
+Let $P/F$ and $E/F$ satisfy the hypotheses of Theorem~\ref{thm:main}. Once the Birch--Swinnerton-Dyer--Tate leading Taylor coefficient formula \cite{BSD1965,Tate1966} is established for modular elliptic curves over totally real and imaginary quadratic fields, its equivariant refinement holds at every prime for every rational-real-part Artin twist $\tau$ in Theorem~\ref{thm:main}.
+\end{conjecture}
+
+For the untwisted leading-coefficient formula itself, Lemma~\ref{lem:cycbasis} and Lemma~\ref{lem:signorbits} hold over $\Q[G]$ and induce explicit $F$-isogenies between products of Weil restrictions; given finiteness of Tate--Shafarevich groups \cite{OAI_Sha}, Cassels--Tate isogeny invariance \cite{Tate1966} and Milne's Weil restriction theorem \cite{Milne1972} already descend the exact untwisted leading-coefficient formula at every prime once it is known over the auxiliary fields $H^C$ and $P^{J_\chi}$. What remains open is proving the leading-coefficient formula over those modular base fields (Chandler \cite{Chandler} controls only the order of vanishing) and extending descent to non-permutation Artin twists, where Dokchitser--Dokchitser regulator constants \cite{DD} control regulator ratios modulo rational squares.
+
+\begin{openquestion}[Generic higher-dimensional simple abelian varieties]\label{oq:abvar}
+For a geometrically simple abelian variety $A$ of dimension $g\ge 2$ over a totally real number field $F$ with $\operatorname{End}_{\overline{F}}(A)=\Z$ (such as a generic Jacobian of genus $g\ge 2$), can one prove the Birch--Swinnerton-Dyer--Tate rank equality $\ord_{s=1} L(A/F,s)=\rk A(F)$ \cite{Tate1966}?
+\end{openquestion}
+
+Corollary~\ref{cor:forms} requires an isogeny splitting into elliptic curves over $P$, and \cite{GoelAV} requires complex or real multiplication. For $g=2$, potential $\mathrm{GSp}_4$-modularity and meromorphic continuation of $L(A/F,s)$ are known by Boxer--Calegari--Gee--Pilloni \cite{BCGP2021}, but for generic abelian varieties with Mumford--Tate group $\mathrm{GSp}_{2g}$ neither $\mathrm{GL}_2$ potential modularity nor Chandler's arithmetic intersection method applies, even over $F=\Q$.
+
+\begin{openquestion}[Effective generators and height bounds]\label{oq:effective}
+When $\ord_{s=1} L(E/K,s) = r \ge 2$ in Theorem~\ref{thm:main}, can one construct $r$ independent points of infinite order in $E(K)$ with explicit upper bounds on their canonical heights in terms of the conductor of $E/K$ and the discriminant of $K$?
+\end{openquestion}
+
+This effective problem is already open over $\Q$ for $r\ge 2$. Both Chandler's existence argument and our virtual-character descent match dimensions without producing generators or height bounds, even for the explicit quartic rank decompositions over $\Q(\sqrt[4]{2})$ and $\Q(\alpha)$ ($\alpha^4=-2$) in Section~3.4.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+{\sloppy
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1.5pt plus 0.5pt}
+
+\bibitem{BSD1963}
+B.~J.~Birch and H.~P.~F.~Swinnerton-Dyer,
+\emph{Notes on elliptic curves. I},
+J. Reine Angew. Math. \textbf{212} (1963), 7--25,
+\url{https://doi.org/10.1515/crll.1963.212.7}
+
+\bibitem{BSD1965}
+B.~J.~Birch and H.~P.~F.~Swinnerton-Dyer,
+\emph{Notes on elliptic curves. II},
+J. Reine Angew. Math. \textbf{218} (1965), 79--108,
+\url{https://doi.org/10.1515/crll.1965.218.79}
+
+\bibitem{Box2022}
+J.~Box,
+\emph{Elliptic curves over totally real quartic fields not containing $\sqrt{5}$ are modular},
+Trans. Amer. Math. Soc. \textbf{375} (2022), 3129--3172,
+\url{https://doi.org/10.1090/tran/8557}
+
+\bibitem{BCGP2021}
+G.~Boxer, F.~Calegari, T.~Gee, and V.~Pilloni,
+\emph{Abelian surfaces over totally real fields are potentially modular},
+Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{134} (2021), 153--501,
+\url{https://doi.org/10.1007/s10240-021-00128-2}
+
+\bibitem{BCDT2001}
+C.~Breuil, B.~Conrad, F.~Diamond, and R.~Taylor,
+\emph{On the modularity of elliptic curves over $\Q$: wild $3$-adic exercises},
+J. Amer. Math. Soc. \textbf{14} (2001), 843--939,
+\url{https://doi.org/10.1090/S0894-0347-01-00370-8}
+
+\bibitem{Chandler}
+J.~Chandler, \emph{The Birch and Swinnerton-Dyer rank conjecture
+for CM and modular elliptic curves over totally real and imaginary
+quadratic fields}, version 1.0.0, December 20, 2026,
+\url{https://doi.org/10.5281/zenodo.25464126}
+
+\bibitem{ChandlerGL}
+J.~Chandler, \emph{The Birch and Swinnerton-Dyer rank conjecture for
+abelian varieties of $\mathrm{GL}_2$-type over the rationals},
+December 21, 2026,
+\url{https://doi.org/10.5281/zenodo.25477760}
+
+\bibitem{CW1977}
+J.~Coates and A.~Wiles,
+\emph{On the conjecture of Birch and Swinnerton-Dyer},
+Invent. Math. \textbf{39} (1977), 223--251,
+\url{https://doi.org/10.1007/BF01402975}
+
+\bibitem{DNS2020}
+M.~Derickx, F.~Najman, and S.~Siksek,
+\emph{Elliptic curves over totally real cubic fields are modular},
+Algebra Number Theory \textbf{14} (2020), 1791--1800,
+\url{https://doi.org/10.2140/ant.2020.14.1791}
+
+\bibitem{DD}
+T.~Dokchitser and V.~Dokchitser,
+\emph{Regulator constants and the parity conjecture},
+Invent. Math. \textbf{178} (2009), 23--71,
+\url{https://doi.org/10.1007/s00222-009-0193-7}
+
+\bibitem{FLHS2015}
+N.~Freitas, B.~V.~Le Hung, and S.~Siksek,
+\emph{Elliptic curves over real quadratic fields are modular},
+Invent. Math. \textbf{201} (2015), 159--206,
+\url{https://doi.org/10.1007/s00222-014-0550-z}
+
+\bibitem{GoelPM}
+D.~Goel, \emph{One extension is all you need for non-CM elliptic
+curves over a fixed totally real field}, December 17, 2026,
+\url{https://hexagonmath.org/2612.03307} \textperiodcentered{}
+\url{https://doi.org/10.5281/zenodo.25318027}
+
+\bibitem{GoelGRH}
+D.~Goel,
+\emph{Grand Riemann Hypothesis proven for elliptic curves over totally real and CM fields},
+version 5, December 20, 2026,
+\url{https://hexagonmath.org/2612.05101} \textperiodcentered{}
+\url{https://doi.org/10.5281/zenodo.25469082}
+
+\bibitem{GoelPosChar}
+D.~Goel,
+\emph{The Birch--Swinnerton-Dyer rank conjecture holds; Tate--Shafarevich groups are finite across finitely generated positive-characteristic fields},
+December 20, 2026,
+\url{https://hexagonmath.org/2612.05102} \textperiodcentered{}
+\url{https://doi.org/10.5281/zenodo.25453036}
+
+\bibitem{GoelCM}
+D.~Goel,
+\emph{The Birch and Swinnerton-Dyer rank conjecture proven over CM fields and for nonabelian Artin twists},
+December 21, 2026,
+\url{https://doi.org/10.5281/zenodo.25494519}
+
+\bibitem{GoelAV}
+D.~Goel,
+\emph{Birch and Swinnerton-Dyer rank conjecture proven in every dimension for complex and real multiplication},
+December 21, 2026,
+\url{https://doi.org/10.5281/zenodo.25501471}
+
+\bibitem{GZ1986}
+B.~H.~Gross and D.~B.~Zagier,
+\emph{Heegner points and derivatives of $L$-series},
+Invent. Math. \textbf{84} (1986), 225--320,
+\url{https://doi.org/10.1007/BF01388809}
+
+\bibitem{Kolyvagin1990}
+V.~A.~Kolyvagin,
+\emph{Euler systems},
+in \emph{The Grothendieck Festschrift}, Vol.~II, Progr. Math. \textbf{87}, Birkh\"auser, Boston, 1990, 435--483,
+\url{https://doi.org/10.1007/978-0-8176-4575-5_11}
+
+\bibitem{Milne1972}
+J.~S.~Milne,
+\emph{On the arithmetic of abelian varieties},
+Invent. Math. \textbf{17} (1972), 177--190,
+\url{https://doi.org/10.1007/BF01425446}
+
+\bibitem{OAI030}
+OpenAI, \emph{Modularity of elliptic curves over imaginary quadratic
+fields}, October 4, 2026,\\
+\url{https://github.com/openai/math/tree/main/preprints/Modularity-of-elliptic-curves-over-imaginary-quadratic-fields-October-4-2026}
+
+\bibitem{OAI_BSD}
+OpenAI, \emph{On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over $\Q$},
+December 19, 2026.
+
+\bibitem{OAI_Sha}
+OpenAI, \emph{Finiteness of Tate--Shafarevich groups of abelian varieties over number fields},
+December 19, 2026.
+
+\bibitem{Suth}
+A.~V.~Sutherland, \emph{18.783 Elliptic Curves, Lecture 21},
+MIT, Fall 2023,
+\url{https://math.mit.edu/classes/18.783/2023/LectureNotes21.pdf}
+
+\bibitem{Tate1966}
+J.~Tate,
+\emph{On the conjectures of Birch and Swinnerton-Dyer and a geometric analog},
+S\'eminaire Bourbaki, Vol.~\textbf{9} (1964--1966), Exp. No.~306, Soc. Math. France, Paris, 415--440.
+
+\bibitem{Wiles2000}
+A.~Wiles,
+\emph{The Birch and Swinnerton-Dyer Conjecture},
+Clay Mathematics Institute (2000); in \emph{The Millennium Prize Problems}, AMS/CMI, 2006, 31--41,
+\url{https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf}
+
+\bibitem{Zhang2001}
+S.~Zhang,
+\emph{Heights of Heegner points on Shimura curves},
+Ann. of Math. (2) \textbf{153} (2001), 27--147,
+\url{https://doi.org/10.2307/2661372}
+
+\end{thebibliography}
+}
+
+\end{document}
