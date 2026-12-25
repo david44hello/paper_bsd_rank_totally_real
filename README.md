@@ -16,7 +16,7 @@ We prove the Birch and Swinnerton-Dyer rank equality for every elliptic curve ov
 - `paper/bsd_rank_totally_real_v4.pdf`: the paper (v4, 12 pages).
 - `paper/bsd_rank_totally_real_v4.tex`: its LaTeX source.
 - `paper/fig1_bsd_landscape.pdf, paper/fig2_d8_lattice.pdf`: the figures.
-- `lean/` and `comparator/`: the Lean 4 formalization.
+- `lean/` and `comparator/`: partial Lean 4 formalization preserved from `v2` (see [`lean/README.md`](lean/README.md) for the list of steps of this paper still assumed as hypotheses; full formalization forthcoming).
 - `SHA256SUMS`: checksums of the files.
 
 Earlier versions remain available at their tags.
