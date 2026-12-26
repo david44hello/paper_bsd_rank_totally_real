@@ -1,9 +1,9 @@
 # The Birch and Swinnerton-Dyer Rank Conjecture Proven Over Every Totally Real Field
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v4` (2026-12-24)  
+**Version:** `v5` (2026-12-26)  
 **Permanent record:** https://mathpreprints.org/KQURO.JYFKV  
-**Preprint (Zenodo, v4):** https://doi.org/10.5281/zenodo.25614194  
+**Preprint (Zenodo, v5):** https://doi.org/10.5281/zenodo.25670442  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25482805  
 **Hexagon Math:** https://hexagonmath.org/2612.05509
 
@@ -11,12 +11,16 @@
 
 We prove the Birch and Swinnerton-Dyer rank equality for every elliptic curve over every totally real number field, with no modularity assumption. For a curve defined over such a field, the equality persists over every subextension (containing the base field) of a finite abelian extension of a finite totally real extension, including nonnormal fields of mixed signature. For a Galois extension of this kind, we prove the Birch–Swinnerton-Dyer–Deligne–Gross multiplicity formula for each Artin character with rational real part. Building on modularity over imaginary quadratic fields, we also treat finite multiquadratic base changes of curves over imaginary quadratic fields, and curves over CM fields with totally real j-invariant different from 0 and 1728. Combining our earlier uniform potential modularity and twisted L-function continuation theorems (holomorphic at s=1) with Chandler's rank theorem for modular elliptic curves, we use cyclic induction on totally real bases and sign-orbit decompositions for nonreal extensions. The result concerns the order of vanishing alone.
 
+## Lean 4 Verification
+
+Lean 4 source: https://github.com/david44hello/paper_bsd_rank_totally_real/tree/main/lean
+
 ## Contents
 
-- `paper/bsd_rank_totally_real_v4.pdf`: the paper (v4, 12 pages).
-- `paper/bsd_rank_totally_real_v4.tex`: its LaTeX source.
+- `paper/bsd_rank_totally_real_v5.pdf`: the paper (v5, 12 pages).
+- `paper/bsd_rank_totally_real_v5.tex`: its LaTeX source.
 - `paper/fig1_bsd_landscape.pdf, paper/fig2_d8_lattice.pdf`: the figures.
-- `lean/` and `comparator/`: partial Lean 4 formalization preserved from `v2` (see [`lean/README.md`](lean/README.md) for the list of steps of this paper still assumed as hypotheses; full formalization forthcoming).
+- `lean/` and `comparator/`: the Lean 4 formalization.
 - `SHA256SUMS`: checksums of the files.
 
 Earlier versions remain available at their tags.
